@@ -1,0 +1,1802 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Calculadora TV — Resumen Detallado (Innovador)</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Variables de color y sombra para el tema claro */
+:root {
+  --bg: #f0f2f5; /* Fondo general, gris azulado muy claro */
+  --panel: #ffffff; /* Fondo de paneles y tarjetas, blanco puro */
+  --text: #333333; /* Color de texto principal, gris oscuro suave */
+  --muted: #6a737d; /* Color de texto secundario, gris medio */
+  --accent: #34495e; /* Color de acento principal, azul oscuro/gris azulado corporativo */
+  --accent-light: #e8f0f7; /* Color de acento muy claro para fondos sutiles */
+  --accent-dark: #2c3e50; /* Color de acento más oscuro para texto y hover */
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.05); /* Sombra suave y difuminada */
+  --input-border: #dcdfe6; /* Borde de inputs, gris claro */
+  --input-focus-shadow: rgba(52, 73, 94, 0.15); /* Sombra de enfoque sutil */
+}
+
+/* Reset y base */
+*{
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif, system-ui, Segoe UI, Arial;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px; /* Tamaño de fuente base ligeramente más grande */
+}
+
+.app {
+  display: flex;
+  gap: 30px; /* Más espacio entre columnas */
+  padding: 30px; /* Más padding general */
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+/* SUMMARY */
+.summary {
+  width: 32%;
+  min-width: 320px;
+  background: var(--panel);
+  border-radius: 16px; /* Bordes más redondeados */
+  padding: 25px; /* Más padding interno */
+  position: sticky;
+  top: 30px; /* Ajustar posición sticky */
+  height: calc(100vh - 60px); /* Ajustar altura */
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+  border: none; /* Eliminar borde para un look más limpio */
+}
+.summary h2 {
+  margin: 0 0 15px 0; /* Más espacio debajo del título */
+  font-size: 22px; /* Título más grande */
+  color: var(--accent);
+  font-weight: 700;
+}
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.totalsTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px; /* Más espacio */
+  margin-bottom: 20px; /* Más espacio */
+}
+.totalsTop div {
+  background: var(--accent-light);
+  padding: 15px; /* Más padding */
+  border-radius: 10px;
+  flex: 1;
+  text-align: center;
+}
+.totalsTop div .small {
+  color: var(--accent-dark);
+  font-weight: 500;
+}
+.totalsTop div div:last-child {
+  font-size: 20px; /* Valor total más grande */
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.details table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  margin-top: 20px; /* Más espacio */
+  border-radius: 10px; /* Bordes redondeados para la tabla */
+  overflow: hidden;
+}
+.details th, .details td {
+  padding: 12px 15px; /* Más padding */
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+.details tr:last-child td {
+  border-bottom: none;
+}
+.details tr:nth-child(even) {
+  background: #fdfdfd; /* Fondo muy sutil para filas pares */
+}
+.details th {
+  background: var(--accent-light);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  text-transform: uppercase;
+}
+.cat-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  width: 68%;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px; /* Más espacio */
+}
+.topbar h1 {
+  font-size: 32px; /* Título principal más grande */
+  font-weight: 700;
+  color: var(--text);
+}
+.btn {
+  padding: 12px 22px; /* Más padding */
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px); /* Pequeño efecto de elevación */
+}
+.btn.outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.btn.outline:hover {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+/* GRID / CARDS */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px; /* Más espacio entre tarjetas */
+  align-items: flex-start; /* Las tarjetas se alinean arriba, no se estiran */
+  justify-content: flex-start;
+}
+.card {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 25px; /* Más padding */
+  box-shadow: var(--shadow);
+  border: none; /* Eliminar borde */
+  height: fit-content; /* Solo la altura necesaria */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Contenido alineado arriba */
+  min-height: 0; /* Permitir que se contraiga completamente */
+  flex: 1 1 320px; /* Flex grow, shrink, basis */
+  min-width: 320px;
+  max-width: calc(33.333% - 17px); /* Aproximadamente 3 columnas */
+}
+.card h3 {
+  margin: 0 0 15px 0;
+  color: var(--accent);
+  font-size: 20px; /* Título de tarjeta más grande */
+  font-weight: 600;
+}
+
+/* AGREEMENTS */
+.agreement-row {
+  display: flex;
+  gap: 12px; /* Más espacio */
+  flex-wrap: wrap;
+  align-items: flex-start; /* Evitar estiramiento vertical */
+  min-height: 0; /* Permitir contracción completa */
+  flex-shrink: 1; /* Permitir que se contraiga */
+  flex-grow: 0; /* No crecer innecesariamente */
+}
+.agreement-btn {
+  padding: 14px 20px; /* Más padding */
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  cursor: pointer;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.agreement-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.agreement-btn.selected {
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  color: var(--accent-dark);
+  box-shadow: 0 3px 8px var(--input-focus-shadow); /* Sombra sutil al seleccionar */
+}
+
+/* PLANS */
+#plans label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px; /* Más padding */
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+#plans label:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+#plans label input {
+  margin-right: 12px;
+  accent-color: var(--accent);
+  transform: scale(1.1); /* Radio button un poco más grande */
+}
+#plans .price {
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 17px; /* Precio un poco más grande */
+}
+
+/* DVR UI */
+.dvr-row {
+  margin-top: 15px; /* Más espacio */
+}
+.dvr-row label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--text);
+}
+.dvr-row input[type="checkbox"] {
+  accent-color: var(--accent);
+  transform: scale(1.1);
+}
+
+/* DECO buttons */
+.deco-buttons {
+  display: flex;
+  gap: 12px; /* Más espacio */
+  flex-wrap: wrap;
+  align-items: flex-start; /* Evitar estiramiento vertical */
+  min-height: 0; /* Permitir contracción completa */
+  flex-shrink: 1; /* Permitir que se contraiga */
+  flex-grow: 0; /* No crecer innecesariamente */
+}
+.deco-btn {
+  padding: 12px 18px; /* Más padding */
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--panel);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.deco-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.deco-btn.selected {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  box-shadow: 0 3px 8px var(--input-focus-shadow);
+}
+
+/* PREMIUMS */
+#premiumContainer {
+  max-height: 400px; /* Un poco más alto */
+  overflow-y: auto;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 10px; /* Más padding */
+  background: #fdfdfd; /* Fondo ligeramente diferente */
+}
+.premium-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 10px; /* Más padding */
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+.premium-row:last-child {
+  border-bottom: none;
+}
+.premium-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.premium-left label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.premium-left input[type="checkbox"] {
+  accent-color: var(--accent);
+  transform: scale(1.1);
+}
+.premium-row .offer-select {
+  width: auto;
+  min-width: 130px;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+.premium-row .prem50, .premium-row .premDeco {
+  margin-left: 10px;
+}
+/* Estilo para la visualización de la oferta */
+.premium-offer-visual {
+  font-size: 12px;
+  color: var(--accent-dark);
+  background: var(--accent-light);
+  padding: 3px 8px;
+  border-radius: 5px;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+
+/* OFFERS select styling */
+select, input[type="date"], input[type="number"], textarea {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--panel);
+  font-size: 15px;
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+select:focus, input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--input-focus-shadow);
+}
+/* Flecha personalizada para select */
+select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+  padding-right: 2.5rem;
+}
+
+/* alliances compact */
+.alliance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px; /* Más padding */
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  margin-bottom: 12px; /* Más espacio */
+  background: var(--panel);
+  transition: all 0.2s ease;
+}
+.alliance-row:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+.alliance-row input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 10px;
+  transform: scale(1.1);
+}
+.alliance-row label {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+}
+
+/* lists (proportional, cancel, recon) */
+.list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #fdfdfd;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+.list-row .meta {
+  font-size: 14px;
+  color: var(--text);
+}
+.list-row .meta strong {
+  color: var(--accent-dark);
+}
+.list-row .btn.outline {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* totals (quick totals) */
+.totals-row {
+  display: flex;
+  gap: 20px; /* Más espacio */
+  margin-top: 20px;
+}
+.totals-box {
+  flex: 1;
+  background: var(--accent-light);
+  border-radius: 10px;
+  padding: 20px; /* Más padding */
+  text-align: center;
+  border: 1px solid var(--accent);
+}
+.totals-box .small {
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.totals-box div:last-child {
+  font-weight: 700;
+  font-size: 22px; /* Valores totales más grandes */
+  color: var(--accent);
+}
+
+/* responsive */
+@media(max-width:1100px){
+  .app{flex-direction:column; gap: 25px; padding: 20px;}
+  .summary{width:100%; position:relative; height:auto; top:0; padding: 20px;}
+  .grid{gap: 20px;}
+  .card{max-width: calc(50% - 10px); flex: 1 1 300px;}
+  .main{width:100%}
+  .topbar {flex-direction: column; align-items: flex-start; margin-bottom: 20px;}
+  .topbar h1 {margin-bottom: 10px; font-size: 28px;}
+  .card {padding: 20px;}
+}
+@media(max-width:640px){
+  .grid{gap: 15px;}
+  .card{max-width: 100%; flex: 1 1 100%; min-width: unset;}
+  .app {padding: 15px;}
+  .card {padding: 18px;}
+  .summary {min-width: unset; padding: 18px;}
+  .summary h2 {font-size: 20px;}
+  .totalsTop div {padding: 12px;}
+  .totalsTop div div:last-child {font-size: 18px;}
+  .topbar h1 {font-size: 24px;}
+  .btn {padding: 10px 18px; font-size: 14px;}
+  .agreement-btn, #plans label, .deco-btn {padding: 12px 15px;}
+  .premium-row {flex-direction: column; align-items: flex-start; gap: 8px;}
+  .premium-row .offer-select, .premium-row .prem50, .premium-row .premDeco {margin-left: 0; margin-top: 5px;}
+  .premium-offer-visual {margin-left: 0; margin-top: 5px;}
+  .totals-box {padding: 15px;}
+  .totals-box div:last-child {font-size: 20px;}
+}
+
+/* dark - más contrastante y moderno */
+.dark {
+  --bg: #2c3e50; /* Fondo muy oscuro, azul grisáceo */
+  --panel: #34495e; /* Paneles oscuros, un poco más claros que el fondo */
+  --text: #e0e0e0; /* Texto muy claro */
+  --muted: #aebbc7; /* Gris claro para texto secundario */
+  --accent: #85a3c2; /* Azul más claro y suave para acento en oscuro */
+  --accent-light: #4a627a; /* Fondo sutil oscuro */
+  --accent-dark: #a0c0e0; /* Azul más brillante para acento */
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.25); /* Sombra más pronunciada en oscuro */
+  --input-border: #5a708a; /* Borde de input oscuro */
+  --input-focus-shadow: rgba(133, 163, 194, 0.25); /* Sombra de enfoque azul claro */
+}
+.dark body {
+  background: var(--bg);
+  color: var(--text);
+}
+.dark .card {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  border: none;
+}
+.dark select, .dark input[type="date"], .dark input[type="number"], .dark textarea {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--input-border);
+}
+.dark .btn {
+  background: var(--accent);
+  color: var(--accent-dark); /* Texto del botón en oscuro */
+}
+.dark .btn.outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.dark .btn.outline:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.dark .cat-tag {
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+.dark .totalsTop div {
+  background: var(--accent-light);
+  color: var(--text);
+}
+.dark .totalsTop div .small {
+  color: var(--muted);
+}
+.dark .totalsTop div div:last-child {
+  color: var(--accent);
+}
+.dark .details tr:nth-child(even) {
+  background: #3a506b; /* Fondo de filas pares en oscuro */
+}
+.dark .details th {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.dark .agreement-btn.selected {
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  box-shadow: 0 3px 8px var(--input-focus-shadow);
+}
+.dark #plans label:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.dark .deco-btn.selected {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 3px 8px var(--input-focus-shadow);
+}
+.dark #premiumContainer {
+  background: #3a506b;
+  border: 1px solid var(--input-border);
+}
+.dark .premium-row {
+  border-bottom: 1px solid #4a627a;
+}
+.dark .alliance-row {
+  background: var(--panel);
+  border: 1px solid var(--input-border);
+}
+.dark .alliance-row:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.dark .list-row {
+  background: #3a506b;
+  border: 1px solid #4a627a;
+}
+.dark .list-row .meta strong {
+  color: var(--accent);
+}
+.dark .totals-box {
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+}
+.dark .totals-box .small {
+  color: var(--muted);
+}
+.dark .totals-box div:last-child {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+<header style="text-align:center; padding:15px; font-weight:bold; font-size:20px; color:var(--accent); background: var(--panel); box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+  Calculadora TV — Creado por Jherson Rodriguez Aguilar
+</header>
+<div class="app" id="appRoot">
+
+  <!-- LEFT SUMMARY -->
+  <aside class="summary" aria-label="Resumen y desgloses">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Resumen & Detalle</h2>
+      <div>
+        <button id="toggleDark" class="btn outline" title="Modo oscuro">🌙</button>
+      </div>
+    </div>
+
+    <!-- Totales arriba (petición) -->
+    <div class="totalsTop">
+      <div><div class="small">Total mensual</div><div id="totalMonthly" style="font-weight:700">$0</div></div>
+      <div><div class="small">Proporcional</div><div id="totalPropor" style="font-weight:700">$0</div></div>
+    </div>
+
+    <div class="small" id="summaryNote">Muy detallado: Plan base, Tecnología (HD/DVR/4K), Decos, Premiums, Descuentos, Alianzas, Proporcionales</div>
+
+    <div class="details" id="sideDetails" style="margin-top:10px">
+      <div class="small">Sin selecciones</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Calculadora TV — Completa</h1>
+        <div class="small">DVR $26.000 · Descuentos plan/alianzas · Proporcional · Reconexión · Cancelación</div>
+      </div>
+      <div style="display:flex; gap: 10px;">
+        <button id="resetBtn" class="btn outline">Limpiar</button>
+        <button id="saveStateBtn" class="btn">Guardar</button>
+        <button id="loadStateBtn" class="btn outline">Cargar</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Agreements -->
+      <div class="card">
+        <h3>Agreements</h3>
+        <div class="small">Selecciona agreement</div>
+        <div id="agreements" class="agreement-row" style="margin-top:10px"></div>
+      </div>
+
+      <!-- Plans -->
+      <div class="card">
+        <h3>Planes</h3>
+        <div id="plans" class="small" style="margin-bottom:10px"></div>
+        <div class="dvr-row" id="dvrOption" style="display:none">
+          <label><input type="checkbox" id="chkDVR"> Agregar DVR adicional (+ <strong id="dvrPrice">$26.000</strong>)</label>
+        </div>
+
+        <div style="margin-top:15px" class="small">
+          <strong>Descuento sobre plan</strong>
+          <div style="margin-top:10px">
+            <select id="planDiscount"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decos -->
+      <div class="card">
+        <h3>Decodificadores</h3>
+        <div class="small">Cantidad (0–6)</div>
+        <div style="margin-top:10px" class="deco-buttons" id="decoButtons"></div>
+        <div class="small" style="margin-top:10px">1º: $41.400 · 2º gratis (excepto Legacy Q2) · 3º+ $27.400</div>
+      </div>
+
+      <!-- Premiums -->
+      <div class="card">
+        <h3>Paquetes Premium</h3>
+        <div class="small">Marca paquetes, elige oferta para cada uno y toggle 50% y aplica a decos</div>
+        <div id="premiumContainer" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Alliances + Decos offers inside -->
+      <div class="card">
+        <h3>Descuentos por Alianzas y Ofertas sobre Decos</h3>
+        <div class="small">Marca alianza ETB Trío y selecciona oferta de decos</div>
+        <div id="alliancesContainer" style="margin-top:10px"></div>
+
+        <div style="margin-top:15px">
+          <div class="small"><strong>Ofertas sobre Decos</strong></div>
+          <div style="margin-top:10px">
+            <label><input type="radio" name="decoOffer" value="none" checked> Sin oferta</label><br>
+            <label><input type="radio" name="decoOffer" value="ideal_principal"> IDEAL PRINCIPAL (principal 100%)</label><br>
+            <label><input type="radio" name="decoOffer" value="ideal_espejo"> IDEAL ESPEJO (cubre 1 deco pagado desde 3º)</label>
+          </div>
+        </div>
+
+        <!-- Cargo por Cobranza -->
+        <div style="margin-top:25px; border-top: 1px solid #e0e0e0; padding-top: 20px;">
+          <div class="small"><strong>Cargo por Cobranza</strong></div>
+          <div style="margin-top:10px">
+            <label><input type="checkbox" id="chkCollectionCharge"> Activar cargo por cobranza</label>
+            <div class="small" style="margin-left: 28px;">Valor fijo: <strong id="collectionChargeValue">$3.651</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cobro Adicional Manual -->
+      <div class="card">
+        <h3>Cobro Adicional Manual</h3>
+        <div class="small">Ingresa cualquier cobro adicional no contemplado.</div>
+        <div style="margin-top:10px">
+          <label for="manualChargeAmount" class="small" style="margin-bottom: 5px; display: block;">Monto:</label>
+          <input type="number" id="manualChargeAmount" placeholder="Ej: 15000" min="0" style="margin-top:0;">
+        </div>
+        <div style="margin-top:15px">
+          <label for="manualChargeDescription" class="small" style="margin-bottom: 5px; display: block;">Descripción:</label>
+          <textarea id="manualChargeDescription" placeholder="Descripción del cobro adicional" rows="2" style="width:100%; margin-top:0;"></textarea>
+        </div>
+      </div>
+
+      <!-- Reconexión -->
+      <div class="card">
+        <h3>Reconexión (prorrata)</h3>
+        <div class="small">Elige agreement, plan, ciclo y día de reconexión. Agrega premios si hace falta</div>
+        <div style="margin-top:10px">
+          <select id="reconAgreement"><option value="">Agreement</option></select>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <select id="reconCycle" style="width:140px"><option value="1">Ciclo 1</option><option value="8">Ciclo 8</option><option value="16">Ciclo 16</option><option value="24">Ciclo 24</option></select>
+          <input id="reconDay" type="number" min="1" max="31" placeholder="Día reconexión">
+        </div>
+        <div style="margin-top:10px">
+          <select id="reconPlan"><option value="">Plan (reconexión)</option></select>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <label class="small">Decos</label>
+          <select id="reconDecos" style="width:100px"></select>
+          <label class="small" style="margin-left:10px">Premium</label>
+          <select id="reconPremium" style="flex:1"></select>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <select id="reconAddPremiumList" style="flex:1"><option value="">Selecciona premio</option></select>
+          <button id="addReconPremiumBtn" class="btn outline" type="button">Agregar premio (reconexión)</button>
+        </div>
+        <div id="reconPremiumsList" style="margin-top:10px"></div>
+      </div>
+
+      <!-- Proporcional -->
+      <div class="card">
+        <h3>Proporcional — Agregar paquetes</h3>
+        <div class="small">Selecciona paquete y fecha de activación para calcular prorrata</div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <select id="premCycle" style="width:140px"><option value="1">Ciclo 1</option><option value="8">Ciclo 8</option><option value="16">Ciclo 16</option><option value="24">Ciclo 24</option></select>
+          <input id="premActivationDate" type="date" style="width:170px">
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <select id="premSelect" style="flex:1"><option value="">Seleccione paquete</option></select>
+          <button id="addPremBtn" class="btn outline" type="button">Agregar</button>
+        </div>
+        <div id="proportionalList" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Cancelacion inmediata -->
+      <div class="card">
+        <h3>Cancelación inmediata</h3>
+        <div class="small">Agrega paquetes para calcular la devolución por cancelación</div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <select id="cancelCycle" style="width:140px"><option value="1">Ciclo 1</option><option value="8">Ciclo 8</option><option value="16">Ciclo 16</option><option value="24">Ciclo 24</option></select>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px">
+          <input id="cancelActivationDate" type="date" style="flex:1">
+          <input id="cancelDate" type="date" style="flex:1">
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <select id="cancelPremium" style="flex:1"></select>
+          <button id="addCancelPremBtn" class="btn outline" type="button">Agregar</button>
+        </div>
+        <div id="cancelPackagesList" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Quick totals -->
+      <div class="card" style="grid-column: span 3;">
+        <h3>Totales rápidos</h3>
+        <div class="small">Totales de la vista</div>
+        <div class="totals-row" style="margin-top:15px">
+          <div class="totals-box"><div class="small">Total mensual</div><div id="quickTotal" style="font-weight:700">$0</div></div>
+          <div class="totals-box"><div class="small">Proporcional</div><div id="quickPropor" style="font-weight:700">$0</div></div>
+          <div class="totals-box"><div class="small">Subtotal mensual</div><div id="quickSubtotal" style="font-weight:700">$0</div></div>
+        </div>
+      </div>
+
+    </div> <!-- grid -->
+  </main>
+</div>
+
+<script>
+// ================= ATENCIÓN: Jherson
+// Para actualizar precios de planes:
+// Edita el objeto prices.agreements en este archivo.
+// Cada Agreement (Ventas Nuevas, Full Gross, etc.) tiene sus planes con valores base.
+// Solo cambia el número y guarda el archivo.
+
+const dvrDefault = 26000;
+const collectionChargeFixed = 3651; // <-- Nuevo valor fijo para el cargo por cobranza
+
+const prices = {
+  agreements: {
+    "Ventas Nuevas": {
+        "ORO HD DVR": 68500,
+        "ORO HD": 68500,
+        "ORO 4K": 68500,
+        "PLATA HD": 58500,
+        "PLATA SD": 58500,
+        "BRONCE HD": 104400,
+        "ACCESS HD+": 29700,
+        "PLATA STAR": 54300,
+        "HOGAR+": 12500
+    },
+    "Full Gross": {
+        "ORO HD DVR": 122400,
+        "ORO HD": 122400,
+        "ORO 4K": 122400,
+        "PLATA HD": 97600,
+        "PLATA SD": 117900,
+        "BRONCE HD": 109400,
+        "ACCESS HD+": 69300,
+        "PLATA STAR": 56900,
+        "HOGAR+": 11800
+    },
+    "Full Base": {
+        "ORO HD DVR": 140600,
+        "ORO HD": 140600,
+        "ORO 4K": 140600,
+        "PLATA HD": 108300,
+        "PLATA SD": 117900,
+        "BRONCE HD": 95000,
+        "ACCESS HD+": 69300,
+        "HOGAR+": 11800
+    },
+    "Max Base Q1": {
+        "ORO HD DVR": 159000,
+        "ORO HD": 159000,
+        "ORO 4K": 159000,
+        "PLATA HD": 136100,
+        "PLATA SD": 136100,
+        "BRONCE HD": 101200,
+        "ACCESS HD+": 69300,
+        "HOGAR+": 11800
+    },
+    "Legacy Q2": {
+        "ORO HD DVR": 151300,
+        "ORO HD": 151300,
+        "ORO 4K": 151300,
+        "PLATA HD": 148200,
+        "PLATA SD": 148200,
+        "BRONCE HD": 119200,
+        "ACCESS HD+": 69300,
+        "HOGAR+": 8100
+    },
+    "Retención": {
+        "ORO HD DVR": 96200,
+        "ORO HD": 96200,
+        "ORO 4K": 96200,
+        "PLATA HD": 91800,
+        "PLATA SD": 91800,
+        "BRONCE HD": 67200,
+        "ACCESS HD+": 69300,
+        "HOGAR+": 11800
+    }
+  },
+  premiums: {
+     "HOTPACK":35900,
+     "HOTPACK+":25900, // <-- Nuevo premium
+     "WIN HD":37900,
+     "UNIVERSAL+":24900,
+     "STE":10900,
+     "PARAMOUNT+":19900,
+     "BD PARAMOUNT+":14000,
+     "HBO MAX":24900,
+     "BD +":31900,
+     "DISNEY+":46900,
+     "BD DISNEY+":17900,
+     "1BN":12900
+  },
+  decos: { first:41400, fromThird:27400, maxDecos:6 },
+  settings: { daysInCycle:30 }
+};
+
+const offersByPremium = {
+  "HOTPACK":[
+    {id:'none',label:'Sin oferta'},
+    {id:'hot_50_3',label:'50% por 3 meses',type:'percent',value:50,months:3},
+    {id:'hot_50_6',label:'50% por 6 meses',type:'percent',value:50,months:6},
+    {id:'hot_60_3',label:'60% por 3 meses',type:'percent',value:60,months:3},
+    {id:'hot_60_6',label:'60% por 6 meses',type:'percent',value:60,months:6}
+  ],
+  "HOTPACK+":[ // <-- Ofertas para HOTPACK+ (compatibles con HOTPACK)
+    {id:'none',label:'Sin oferta'},
+    {id:'hot_50_3',label:'50% por 3 meses',type:'percent',value:50,months:3},
+    {id:'hot_50_6',label:'50% por 6 meses',type:'percent',value:50,months:6},
+    {id:'hot_60_3',label:'60% por 3 meses',type:'percent',value:60,months:3},
+    {id:'hot_60_6',label:'60% por 6 meses',type:'percent',value:60,months:6}
+  ],
+  "WIN HD":[
+    {id:'none',label:'Sin oferta'},
+    {id:'win_free_1',label:'1 mes gratis',type:'percent',value:100,months:1},
+    {id:'win_fix_5900_12',label:'$5.900 por 12 meses',type:'fixed',value:5900,months:12},
+    {id:'win_free_2',label:'100% por 2 meses',type:'percent',value:100,months:2},
+    {id:'win_50',label:'50% (oferta)',type:'percent',value:50,months:0}
+  ],
+  "UNIVERSAL+":[
+    {id:'none',label:'Sin oferta'},
+    {id:'univ_50_3',label:'50% por 3 meses',type:'percent',value:50,months:3},
+    {id:'univ_50_6',label:'50% por 6 meses',type:'percent',value:50,months:6},
+    {id:'univ_50_8',label:'50% por 8 meses',type:'percent',value:50,months:8}
+  ],
+  "STE":[
+    {id:'none',label:'Sin oferta'},
+    {id:'ste_60_3',label:'60% por 3 meses',type:'percent',value:60,months:3},
+    {id:'ste_50_3',label:'50% por 3 meses',type:'percent',value:50,months:3},
+    {id:'ste_50_6',label:'50% por 6 meses',type:'percent',value:50,months:6},
+    {id:'ste_60_6',label:'60% por 6 meses',type:'percent',value:60,months:6}
+  ],
+  "PARAMOUNT+":[
+    {id:'none',label:'Sin oferta'},
+    {id:'param_100_3',label:'100% por 3 meses',type:'percent',value:100,months:3}
+  ],
+  "BD PARAMOUNT+":[
+    {id:'none',label:'Sin oferta'},
+    {id:'param_100_3',label:'100% por 3 meses',type:'percent',value:100,months:3}
+  ],
+  "HBO MAX":[
+    {id:'none',label:'Sin oferta'},
+    {id:'hbo_fixed_19990',label:'Precio final $19.990',type:'fixed_price',value:19990}
+  ]
+};
+
+const allianceDiscounts = { "Alianza ETB Trío": 10990 };
+
+/* tech prices (HD, DVR, 4K). default + Retención */
+const techPrices = {
+  default: { HD: 26000, DVR: 26000, "4K": 38200 },
+  "Retención": { HD: 20100, DVR: 20100, "4K": 38200 }
+};
+
+/* cycle helpers (unchanged) */
+function buildCycleDays(start,end){ const arr=[]; if(start<=end){ for(let d=start; d<=end; d++) arr.push(d);} else { for(let d=start; d<=30; d++) arr.push(d); for(let d=1; d<=end; d++) arr.push(d);} return arr; }
+const cycles = { 1: buildCycleDays(1,30), 8: buildCycleDays(8,7), 16: buildCycleDays(16,15), 24: buildCycleDays(24,23) };
+function daysRemainingInCycle(cycleKey, activation){ activation = Number(activation); if(activation < 1) return 0; const arr = cycles[cycleKey]; const act = activation === 31 ? 30 : activation; const idx = arr.indexOf(act); if(idx === -1) return arr.length; return arr.length - idx; }
+function daysBetweenInCycle(cycleKey, startDay, endDay){ startDay = Number(startDay); endDay = Number(endDay); if(startDay < 1 || endDay < 1) return 0; const arr = cycles[cycleKey]; const s = (startDay === 31 ? 30 : startDay); const e = (endDay === 31 ? 30 : endDay); const sIdx = arr.indexOf(s); const eIdx = arr.indexOf(e); if(sIdx === -1 || eIdx === -1) return 0; if(eIdx >= sIdx) return eIdx - sIdx + 1; return (arr.length - sIdx) + (eIdx + 1); }
+
+/* --------------------------
+   HELPERS DOM
+   -------------------------- */
+const $ = id => document.getElementById(id);
+const money = n => '$' + Number(n||0).toLocaleString('es-CO');
+const num = n => Math.round(Number(n)||0);
+const safeId = s => String(s).replace(/\s+/g,'_').replace(/[^a-zA-Z0-9\-_]/g,'');
+
+/* --------------------------
+   DOM refs
+   -------------------------- */
+const agreementsEl = $('agreements');
+const plansEl = $('plans');
+const decoButtonsEl = $('decoButtons');
+const premiumContainer = $('premiumContainer');
+const alliancesContainer = $('alliancesContainer');
+const sideDetailsEl = $('sideDetails');
+const totalMonthlyEl = $('totalMonthly');
+const totalProporEl = $('totalPropor');
+
+const reconAgreementEl = $('reconAgreement');
+const reconCycleEl = $('reconCycle');
+const reconDayEl = $('reconDay');
+const reconPlanEl = $('reconPlan');
+const reconDecosEl = $('reconDecos');
+const reconPremiumEl = $('reconPremium');
+const reconAddPremiumList = $('reconAddPremiumList');
+const addReconPremiumBtn = $('addReconPremiumBtn');
+const reconPremiumsList = $('reconPremiumsList');
+
+const premCycleEl = $('premCycle');
+const premActivationDateEl = $('premActivationDate');
+const premSelectEl = $('premSelect');
+const addPremBtn = $('addPremBtn');
+const proportionalListEl = $('proportionalList');
+
+const cancelCycleEl = $('cancelCycle');
+const cancelActivationDateEl = $('cancelActivationDate');
+const cancelDateEl = $('cancelDate');
+const cancelPremiumEl = $('cancelPremium');
+const addCancelPremBtn = $('addCancelPremBtn');
+const cancelPackagesListEl = $('cancelPackagesList');
+
+const dvrOption = $('dvrOption');
+const chkDVR = $('chkDVR');
+$('dvrPrice').innerText = money(dvrDefault);
+
+const manualChargeAmountEl = $('manualChargeAmount'); // <-- Nuevo
+const manualChargeDescriptionEl = $('manualChargeDescription'); // <-- Nuevo
+const chkCollectionCharge = $('chkCollectionCharge'); // <-- Nuevo
+$('collectionChargeValue').innerText = money(collectionChargeFixed); // <-- Nuevo
+
+const resetBtn = $('resetBtn');
+const toggleDark = $('toggleDark');
+const saveStateBtn = $('saveStateBtn'); // Nuevo botón
+const loadStateBtn = $('loadStateBtn'); // Nuevo botón
+
+const planDiscountSelect = $('planDiscount');
+
+const quickTotal = $('quickTotal');
+const quickPropor = $('quickPropor');
+const quickSubtotal = $('quickSubtotal');
+
+/* --------------------------
+   STATE
+   -------------------------- */
+let selectedAgreement = null;
+let preservedPlanKey = null;
+let preservedVariant = null;
+let selectedPlanInputId = null;
+let selectedDecos = 0;
+let appliedPremiums = {};
+let appliedAlliances = {};
+let appliedDecoOffer = 'none';
+let proportionalPackages = [];
+let cancelPackages = [];
+let reconAddedPrem = [];
+let manualCharge = { amount: 0, description: '' }; // <-- Nuevo estado
+let collectionChargeActive = false; // <-- Nuevo estado
+let currentTheme = 'light'; // Para guardar el tema
+
+/* --------------------------
+   Init plan discount options 5k..65k
+   -------------------------- */
+function initPlanDiscountOptions(){
+  planDiscountSelect.innerHTML = '<option value="0">Sin descuento</option>';
+  for(let v=5000; v<=65000; v+=5000){
+    const opt = document.createElement('option'); opt.value = v; opt.text = money(v); planDiscountSelect.appendChild(opt);
+  }
+}
+
+/* --------------------------
+   Render Agreements
+   -------------------------- */
+function renderAgreements(){
+  agreementsEl.innerHTML = '';
+  Object.keys(prices.agreements).forEach(name=>{
+    const btn = document.createElement('div');
+    btn.className = 'agreement-btn' + (selectedAgreement===name ? ' selected' : '');
+    btn.innerText = name;
+    btn.onclick = () => {
+      const sel = document.querySelector('input[name="plan"]:checked');
+      if(sel){ preservedPlanKey = sel.dataset.planKey; preservedVariant = sel.dataset.variant || 'HD'; } else { preservedPlanKey=null; preservedVariant=null; }
+      selectedAgreement = (selectedAgreement===name ? null : name);
+      renderAgreements(); renderPlans(); recalc(); saveState(); // Guardar estado
+    };
+    agreementsEl.appendChild(btn);
+  });
+
+  reconAgreementEl.innerHTML = '<option value="">Agreement</option>';
+  Object.keys(prices.agreements).forEach(a => {
+    const op = document.createElement('option'); op.value = a; op.text = a; reconAgreementEl.appendChild(op);
+  });
+}
+
+/* --------------------------
+   Render Plans (order by price desc) and preserve plan selection logic
+   -------------------------- */
+function renderPlans(){
+  plansEl.innerHTML = '';
+  dvrOption.style.display = 'none';
+  chkDVR.checked = false;
+  selectedPlanInputId = null;
+
+  // Condición de ofertas sobre plan básico según oferta de deco
+  let decoOffer = appliedDecoOffer || 'none';
+  let maxPlanDiscount = 65000;
+  if (decoOffer === 'ideal_principal') {
+    // Si tiene activa la oferta del deco principal, no puede activar ofertas sobre el plan básico
+    planDiscountSelect.innerHTML = '<option value="0">Sin descuento (deco principal activo)</option>';
+    maxPlanDiscount = 0;
+  } else if (decoOffer === 'ideal_espejo') {
+    // Si activa la oferta de deco espejo, la máxima oferta sobre el plan básico es 20000
+    planDiscountSelect.innerHTML = '<option value="0">Sin descuento</option>';
+    for(let v=5000; v<=20000; v+=5000){
+      const opt = document.createElement('option'); opt.value = v; opt.text = money(v); planDiscountSelect.appendChild(opt);
+    }
+    maxPlanDiscount = 20000;
+    planDiscountSelect.disabled = false;
+  } else {
+    // Normal
+    planDiscountSelect.innerHTML = '<option value="0">Sin descuento</option>';
+    for(let v=5000; v<=65000; v+=5000){
+      const opt = document.createElement('option'); opt.value = v; opt.text = money(v); planDiscountSelect.appendChild(opt);
+    }
+    maxPlanDiscount = 65000;
+    planDiscountSelect.disabled = false;
+  }
+
+  if(!selectedAgreement){ plansEl.innerHTML = '<div class="small">Selecciona un agreement para ver planes</div>'; return; }
+  const planEntries = Object.entries(prices.agreements[selectedAgreement] || {});
+  // ...existing code...
+  const customOrder = [
+    'ORO 4K', 'ORO HD DVR', 'ORO HD', 'PLATA HD', 'PLATA SD', 'BRONCE HD', 'ACCESS HD+', 'PLATA STAR', 'HOGAR+'
+  ];
+  planEntries.sort((a, b) => {
+    let rankA = customOrder.indexOf(a[0]);
+    let rankB = customOrder.indexOf(b[0]);
+    if (rankA === -1) rankA = customOrder.length;
+    if (rankB === -1) rankB = customOrder.length;
+    return rankA - rankB;
+  });
+
+  planEntries.forEach(([planKey, base])=>{
+    // ...existing code...
+    if (planKey === 'PLATA STAR' && !(selectedAgreement === 'Ventas Nuevas' || selectedAgreement === 'Full Gross')) {
+      return;
+    }
+    const variantBase = planKey.includes('4K') ? '4K' : (planKey.includes('DVR') ? 'HD_DVR' : 'HD');
+    const id = `plan_${safeId(selectedAgreement)}_${safeId(planKey)}_${variantBase}`;
+    const label = document.createElement('label');
+    label.innerHTML = `<input type="radio" name="plan" id="${id}" data-plan-key="${planKey}" data-base="${num(base)}" data-variant="${variantBase}"> <strong>${planKey}</strong> <span class="price">${money(num(base))}</span>`;
+    plansEl.appendChild(label);
+    const inp = label.querySelector('input');
+    inp.addEventListener('change', function(){
+      selectedPlanInputId = this.id; preservedPlanKey = this.dataset.planKey; preservedVariant = this.dataset.variant || 'HD';
+      // show DVR option only if base plan is ORO and variant is HD (to allow adding DVR extra)
+      if(this.dataset.planKey.startsWith('ORO') && this.dataset.variant === 'HD'){ dvrOption.style.display='block'; } else { dvrOption.style.display='none'; chkDVR.checked=false; }
+      recalc(); saveState(); // Guardar estado
+    });
+    if(preservedPlanKey === planKey && preservedVariant === variantBase){ inp.checked = true; selectedPlanInputId = inp.id; if(planKey.startsWith('ORO') && variantBase==='HD') dvrOption.style.display='block'; }
+  });
+
+  reconAgreementEl.dispatchEvent(new Event('change'));
+}
+
+/* --------------------------
+   Render Decos buttons
+   -------------------------- */
+function renderDecos(){
+  decoButtonsEl.innerHTML = '';
+  for(let i=0;i<=prices.decos.maxDecos;i++){
+    const btn = document.createElement('button');
+    btn.type='button'; btn.className='deco-btn' + (i===selectedDecos ? ' selected' : ''); // Usar selectedDecos para el estado inicial
+    btn.innerText = i; btn.dataset.count = i;
+    btn.addEventListener('click', ()=>{ selectedDecos = i; document.querySelectorAll('.deco-btn').forEach(x=>x.classList.remove('selected')); btn.classList.add('selected'); recalc(); saveState(); }); // Guardar estado
+    decoButtonsEl.appendChild(btn);
+  }
+}
+
+/* --------------------------
+   Render Premiums
+   -------------------------- */
+function renderPremiums(){
+  premiumContainer.innerHTML = '';
+  // Obtener las entradas de premiums y ordenarlas alfabéticamente por nombre
+  const sortedPremiums = Object.entries(prices.premiums).sort(([nameA], [nameB]) => nameA.localeCompare(nameB));
+
+  sortedPremiums.forEach(([name,price])=>{ // Usar sortedPremiums en lugar de Object.entries(prices.premiums)
+    const id = 'prem_' + safeId(name);
+    const row = document.createElement('div'); row.className = 'premium-row';
+    const offersList = offersByPremium[name] || [{id:'none',label:'Sin oferta'}];
+    let offersHTML = `<select data-prem="${name}" class="offer-select">`;
+    offersList.forEach(o=> offersHTML += `<option value="${o.id}">${o.label}</option>`);
+    offersHTML += `</select>`;
+    row.innerHTML = `<div class="premium-left"><label><input type="checkbox" id="${id}" data-name="${name}"> <strong>${name}</strong> <span class="small">(${money(price)})</span></label></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        ${offersHTML}
+        <label class="small">50% <input type="checkbox" class="prem50" data-ref="${id}"></label>
+        <label class="small">Aplica a decos <input type="checkbox" class="premDeco" data-ref="${id}"></label>
+        <span id="premiumOfferVisual_${safeId(name)}" class="premium-offer-visual"></span>
+      </div>`;
+    premiumContainer.appendChild(row);
+
+    // Inicializar estado si no existe
+    if(!appliedPremiums[name]) appliedPremiums[name] = { checked:false, offerId:'none', half:false, appliesToDecos:false };
+
+    // Setear estado inicial de los controles
+    row.querySelector(`#${id}`).checked = appliedPremiums[name].checked;
+    row.querySelector('.offer-select').value = appliedPremiums[name].offerId;
+    row.querySelector('.prem50').checked = appliedPremiums[name].half;
+    row.querySelector('.premDeco').checked = appliedPremiums[name].appliesToDecos;
+
+
+    row.querySelector(`#${id}`).addEventListener('change', (e)=>{ appliedPremiums[name].checked = e.target.checked; recalc(); saveState(); updatePremiumOfferVisual(name); });
+    row.querySelector('.offer-select').addEventListener('change', (e)=>{ appliedPremiums[name].offerId = e.target.value; recalc(); saveState(); updatePremiumOfferVisual(name); });
+    row.querySelector('.prem50').addEventListener('change', (e)=>{ appliedPremiums[name].half = e.target.checked; recalc(); saveState(); });
+    row.querySelector('.premDeco').addEventListener('change', (e)=>{ appliedPremiums[name].appliesToDecos = e.target.checked; recalc(); saveState(); });
+
+    updatePremiumOfferVisual(name); // Actualizar visualización al renderizar
+  });
+
+  // También ordenar las opciones en los selects de reconexión y cancelación
+  const premiumKeys = Object.keys(prices.premiums).sort((a, b) => a.localeCompare(b));
+
+  premSelectEl.innerHTML = '<option value="">Seleccione paquete</option>';
+  reconPremiumEl.innerHTML = '<option value="">Sin premium</option>';
+  cancelPremiumEl.innerHTML = '<option value="">Seleccione paquete</option>';
+  premiumKeys.forEach(k=>{
+    const o1 = document.createElement('option'); o1.value=k; o1.text=`${k} (${money(prices.premiums[k])})`; premSelectEl.appendChild(o1);
+    const o2 = document.createElement('option'); o2.value=k; o2.text=`${k} (${money(prices.premiums[k])})`; reconPremiumEl.appendChild(o2);
+    const o3 = document.createElement('option'); o3.value=k; o3.text=`${k} (${money(prices.premiums[k])})`; cancelPremiumEl.appendChild(o3);
+  });
+
+  reconAddPremiumList.innerHTML = '<option value="">Selecciona premio</option>';
+  premiumKeys.forEach(k=>{ const o = document.createElement('option'); o.value=k; o.text=`${k} (${money(prices.premiums[k])})`; reconAddPremiumList.appendChild(o); });
+}
+
+/* --------------------------
+   Update Premium Offer Visual
+   -------------------------- */
+function updatePremiumOfferVisual(premiumName) {
+  const visualSpan = $(`premiumOfferVisual_${safeId(premiumName)}`);
+  if (!visualSpan) return;
+
+  const state = appliedPremiums[premiumName];
+  if (!state || !state.checked || state.offerId === 'none') {
+    visualSpan.textContent = '';
+    visualSpan.style.display = 'none';
+    return;
+  }
+
+  const offersList = offersByPremium[premiumName] || [];
+  const off = offersList.find(o => o.id === state.offerId);
+
+  if (off) {
+    let text = '';
+    if (off.type === 'percent') {
+      text = `${off.value}% OFF`;
+      if (off.months > 0) text += ` por ${off.months} meses`;
+    } else if (off.type === 'fixed') {
+      text = `-${money(off.value)}`;
+      if (off.months > 0) text += ` por ${off.months} meses`;
+    } else if (off.type === 'fixed_price') {
+      text = `Precio final ${money(off.value)}`;
+    } else {
+      text = off.label;
+    }
+    visualSpan.textContent = text;
+    visualSpan.style.display = 'inline-block';
+  } else {
+    visualSpan.textContent = '';
+    visualSpan.style.display = 'none';
+  }
+}
+
+
+/* --------------------------
+   Render alliances & decoOffer radios
+   -------------------------- */
+function renderAlliances(){
+  alliancesContainer.innerHTML = '';
+  Object.entries(allianceDiscounts).forEach(([name,amt])=>{
+    const id = 'all_' + safeId(name);
+    const row = document.createElement('div'); row.className = 'alliance-row';
+    row.innerHTML = `<label><input type="checkbox" id="${id}"> <strong>${name}</strong></label><div class="small">${money(amt)}</div>`;
+    alliancesContainer.appendChild(row);
+    // Inicializar estado si no existe
+    if(appliedAlliances[name] === undefined) appliedAlliances[name] = false;
+    row.querySelector(`#${id}`).checked = appliedAlliances[name]; // Setear estado inicial
+
+    row.querySelector(`#${id}`).addEventListener('change',(e)=>{ appliedAlliances[name] = e.target.checked; recalc(); saveState(); }); // Guardar estado
+  });
+
+  document.getElementsByName('decoOffer').forEach(r=>{
+    // Setear estado inicial
+    if(r.value === appliedDecoOffer) r.checked = true;
+    r.addEventListener('change', ()=>{ appliedDecoOffer = document.querySelector('input[name="decoOffer"]:checked').value; recalc(); saveState(); }); // Guardar estado
+  });
+}
+
+/* --------------------------
+   Recon plan population
+   -------------------------- */
+reconAgreementEl.addEventListener('change', ()=>{
+  reconPlanEl.innerHTML = '<option value="">Plan (reconexión)</option>';
+  const agr = reconAgreementEl.value; if(!agr) return;
+  const plans = prices.agreements[agr] || {};
+  Object.entries(plans).forEach(([k,base])=>{
+    const op = document.createElement('option'); op.value = `${k}`; op.text = `${k} — ${money(num(base))}`; reconPlanEl.appendChild(op);
+  });
+
+  reconDecosEl.innerHTML = ''; for(let i=0;i<=prices.decos.maxDecos;i++){ const o = document.createElement('option'); o.value=i; o.text=i; reconDecosEl.appendChild(o); }
+});
+
+/* --------------------------
+   Decos calculation
+   -------------------------- */
+function calculateDecosTotal(agreementName, count, decoOfferFromAlliances=false, premiumAppliesToDecosList=[]){
+  count = num(count);
+  if(count === 0) return { total:0, breakdown:[] };
+  const lines = [];
+  lines.push({ label:'Deco 1 (principal)', monthly: prices.decos.first });
+  if(agreementName === 'Legacy Q2'){
+    for(let i=2;i<=count;i++) lines.push({ label:`Deco ${i}`, monthly: prices.decos.fromThird });
+  } else {
+    if(count >= 2) lines.push({ label:'Deco 2 (gratis)', monthly: 0 });
+    if(count >= 3) for(let i=3;i<=count;i++) lines.push({ label:`Deco ${i}`, monthly: prices.decos.fromThird });
+  }
+
+  if(decoOfferFromAlliances === 'ideal_principal'){
+    if(lines[0]) lines[0].monthly = 0;
+  } else if(decoOfferFromAlliances === 'ideal_espejo'){
+    for(let i=2;i<lines.length;i++){ if(lines[i].monthly > 0){ lines[i].monthly = 0; break; } }
+  }
+
+  if(Array.isArray(premiumAppliesToDecosList) && premiumAppliesToDecosList.length > 0){
+    premiumAppliesToDecosList.forEach(pr=>{
+      for(let i=2;i<lines.length;i++){ if(lines[i].monthly > 0){ lines[i].monthly = 0; break; } }
+    });
+  }
+
+  const total = lines.reduce((s,l)=>s + num(l.monthly), 0);
+  return { total, breakdown: lines };
+}
+
+/* --------------------------
+   Premium effective calc
+   -------------------------- */
+function getPremiumEffective(name){
+  let base = prices.premiums[name] || 0;
+  const state = appliedPremiums[name] || {offerId:'none', half:false, appliesToDecos:false, checked:false};
+  const offersList = offersByPremium[name] || [];
+  const off = offersList.find(o=>o.id === (state.offerId || 'none')) || null;
+  if(off){
+    if(off.type === 'fixed'){ base = Math.max(0, base - (off.value||0)); }
+    else if(off.type === 'percent'){ base = Math.round(base * (1 - (off.value||0)/100)); }
+    else if(off.type === 'fixed_price'){ base = Math.round(off.value || base); }
+  }
+  if(state.half) base = Math.round(base/2);
+  return base;
+}
+
+/* --------------------------
+   calculatePlanTotal (detailed)
+   -------------------------- */
+function calculatePlanTotal(agreement, planKey, variant){
+  const base = prices.agreements[agreement]?.[planKey] || 0;
+  let tech = techPrices[agreement] || techPrices.default;
+  let details = { base: num(base), hd:0, dvr:0, fourk:0, total:0, label: `${planKey} ${variant}` };
+  // Condición especial para Retención: ACCESS HD+ y HOGAR+ tecnología HD cuesta 26000
+  if (agreement === 'Retención' && (planKey === 'ACCESS HD+' || planKey === 'HOGAR+')) {
+    tech = { ...tech, HD: 26000 };
+  }
+  // Si el plan es PLATA SD, nunca se cobra HD
+  if(planKey === 'PLATA SD'){
+    details.label = `${planKey} SD`;
+    // No se suma HD
+  } else if(variant === 'HD'){
+    details.hd = tech.HD; details.label = `${planKey} HD`;
+  } else if(variant === 'HD_DVR'){
+    // variant that explicitly incluye DVR
+    details.hd = tech.HD; details.dvr = tech.DVR; details.label = `${planKey} HD DVR`;
+  } else if(variant === '4K'){
+    // For 4K we add 4K + HD + DVR (as requested)
+    details.hd = tech.HD; details.dvr = tech.DVR; details.fourk = tech["4K"]; details.label = `${planKey} 4K`;
+  }
+  // total = base + each technology once
+  details.total = details.base + details.hd + details.dvr + details.fourk;
+  return details;
+}
+
+/* --------------------------
+   Build & render summary (detallado)
+   -------------------------- */
+function buildAndRenderSummary(){
+  const rows = [];
+  let subtotal = 0;    // total mensual (no incluye proporcionales/recon prorrateados)
+  let prorTotal = 0;   // total de proporcionales + recon prorrateados
+
+  const planInput = document.querySelector('input[name="plan"]:checked');
+  const planDiscount = Number(planDiscountSelect.value || 0);
+
+  // PLAN y tecnologías desglosadas
+  if(planInput && selectedAgreement){
+    const planKey = planInput.dataset.planKey;
+    const variant = planInput.dataset.variant || 'HD';
+    const planDetails = calculatePlanTotal(selectedAgreement, planKey, variant);
+
+    // Base
+    rows.push({ category:'Plan', item: `${planKey} — Base`, monthlyFull: planDetails.base, applied: planDetails.base });
+    subtotal += planDetails.base;
+
+    // HD (si aplica)
+    if(planDetails.hd > 0){
+      rows.push({ category:'Tecnología', item:'Tecnología HD', monthlyFull: planDetails.hd, applied: planDetails.hd });
+      subtotal += planDetails.hd;
+    }
+
+    // DVR incluido (para HD_DVR o 4K)
+    if(planDetails.dvr > 0){
+      rows.push({ category:'Tecnología', item:'Tecnología DVR (incluida)', monthlyFull: planDetails.dvr, applied: planDetails.dvr });
+      subtotal += planDetails.dvr;
+    }
+
+    // 4K (si aplica)
+    if(planDetails.fourk > 0){
+      rows.push({ category:'Tecnología', item:'Tecnología 4K', monthlyFull: planDetails.fourk, applied: planDetails.fourk });
+      subtotal += planDetails.fourk;
+    }
+
+    // DVR adicional (checkbox) — solo si eliges variant HD y plan ORO y marcaste la casilla
+    if(variant === 'HD' && planKey.startsWith('ORO') && chkDVR.checked){
+      const tech = techPrices[selectedAgreement] || techPrices.default;
+      rows.push({ category:'Tecnología', item:'DVR adicional (checkbox)', monthlyFull: tech.DVR, applied: tech.DVR });
+      subtotal += tech.DVR;
+    }
+
+    // Descuento sobre plan (fijo)
+    if(planDiscount > 0){
+      rows.push({ category:'Descuento', item:'Descuento sobre plan', monthlyFull: -planDiscount, applied: -planDiscount });
+      subtotal -= planDiscount;
+    }
+  }
+
+  // DECOs (detallado)
+  const premiumAppliesToDecosList = [];
+  Object.keys(appliedPremiums).forEach(pn => { const s = appliedPremiums[pn]; if(s && s.checked && s.appliesToDecos) premiumAppliesToDecosList.push(pn); });
+  const decoCalc = calculateDecosTotal(selectedAgreement || '', selectedDecos, appliedDecoOffer, premiumAppliesToDecosList);
+  decoCalc.breakdown.forEach(d=>{
+    rows.push({ category:'Deco', item: d.label, monthlyFull: d.monthly, applied: d.monthly });
+    subtotal += num(d.monthly);
+  });
+
+  // PREMIUMS
+  Object.keys(appliedPremiums).forEach(name=>{
+    const st = appliedPremiums[name];
+    if(st && st.checked){
+      const base = prices.premiums[name] || 0;
+      const eff = getPremiumEffective(name);
+      let offerLabel = '';
+      const off = (offersByPremium[name]||[]).find(o=>o.id === (st.offerId || 'none'));
+      if(off && off.id && off.id !== 'none'){
+        if(off.type === 'percent') offerLabel = ` (${off.value}% OFF)`;
+        else if(off.type === 'fixed') offerLabel = ` (-${money(off.value)})`;
+        else if(off.type === 'fixed_price') offerLabel = ` (Precio final ${money(off.value)})`;
+        else offerLabel = ` (${off.label})`;
+      }
+      rows.push({ category:'Premium', item: `${name}${offerLabel}`, monthlyFull: base, applied: eff });
+      subtotal += eff;
+    }
+  });
+
+  // ALIANZAS (descuentos fijos)
+  Object.entries(appliedAlliances).forEach(([name,flag])=>{
+    if(flag){
+      const amt = allianceDiscounts[name] || 0;
+      rows.push({ category:'Alianza', item:`Descuento ${name}`, monthlyFull:-amt, applied:-amt });
+      subtotal -= amt;
+    }
+  });
+
+  // COBRO ADICIONAL MANUAL
+  if(manualCharge.amount > 0){
+    rows.push({ category:'Adicional', item: manualCharge.description || 'Cobro Adicional Manual', monthlyFull: manualCharge.amount, applied: manualCharge.amount });
+    subtotal += manualCharge.amount;
+  }
+
+  // CARGO POR COBRANZA
+  if(collectionChargeActive){
+    rows.push({ category:'Cargo', item:'Cargo por Cobranza', monthlyFull: collectionChargeFixed, applied: collectionChargeFixed });
+    subtotal += collectionChargeFixed;
+  }
+
+  // PROPORCIONALES (no se suman al subtotal mensual; van a prorTotal)
+  proportionalPackages.forEach(pp=>{
+    const eff = getPremiumEffective(pp.name);
+    const activationDate = new Date(pp.activationDate);
+    const usedDays = daysRemainingInCycle(Number(pp.cycle), activationDate.getDate()) || prices.settings.daysInCycle;
+    const pror = Math.round((eff / prices.settings.daysInCycle) * usedDays);
+    rows.push({ category:'Proporcional', item:`${pp.name} (${usedDays}/${prices.settings.daysInCycle} días)`, monthlyFull: eff, applied: pror });
+    prorTotal += pror;
+  });
+
+  // RECONEXION (prorrateada): no se suma al subtotal mensual, se suma a prorTotal
+  try{
+    const reconAgr = reconAgreementEl.value;
+    const reconPlanStr = reconPlanEl.value;
+    const reconDay = Number(reconDayEl.value || 0);
+    const reconCycleKey = Number(reconCycleEl.value || 1);
+    if(reconAgr && reconPlanStr && reconDay >= 1){
+      const usedDays = daysRemainingInCycle(reconCycleKey, reconDay) || prices.settings.daysInCycle;
+      const planCalc = calculatePlanTotal(reconAgr, reconPlanStr, reconPlanStr.includes('4K') ? '4K' : (reconPlanStr.includes('DVR') ? 'HD_DVR' : 'HD'));
+      const basePr = Math.round((planCalc.total / prices.settings.daysInCycle) * usedDays);
+      rows.push({ category:'Reconexión', item:`${reconPlanStr} (base)`, monthlyFull: planCalc.total, applied: basePr });
+      prorTotal += basePr;
+
+      const reconDecosCount = Number(reconDecosEl.value || 0);
+      const decoCalc2 = calculateDecosTotal(reconAgr, reconDecosCount, appliedDecoOffer, premiumAppliesToDecosList);
+      decoCalc2.breakdown.forEach(d=>{
+        const dp = Math.round((d.monthly / prices.settings.daysInCycle) * usedDays);
+        rows.push({ category:'Reconexión', item: d.label, monthlyFull: d.monthly, applied: dp });
+        prorTotal += dp;
+      });
+
+      const reconPrem = reconPremiumEl.value;
+      if(reconPrem){
+        const eff = getPremiumEffective(reconPrem);
+        const premPr = Math.round((eff / prices.settings.daysInCycle) * usedDays);
+        rows.push({ category:'Reconexión', item: reconPrem, monthlyFull: prices.premiums[reconPrem] || eff, applied: premPr });
+        prorTotal += premPr;
+      }
+
+      reconAddedPrem.forEach(rp=>{
+        const effp = getPremiumEffective(rp.name);
+        const ppr = Math.round((effp / prices.settings.daysInCycle) * usedDays);
+        rows.push({ category:'Reconexión', item: `${rp.name} (agregado)`, monthlyFull: prices.premiums[rp.name]||effp, applied: ppr });
+        prorTotal += ppr;
+      });
+    }
+  }catch(e){}
+
+  // CANCELACIONES (se muestran detalle; su efecto va al prorTotal)
+  cancelPackages.forEach(c=>{
+    const act = new Date(c.activationDate);
+    const canc = new Date(c.cancelDate);
+    const cycle = Number(c.cycle || 1);
+    const daysUsed = daysBetweenInCycle(cycle, act.getDate(), canc.getDate());
+    const eff = getPremiumEffective(c.name);
+    const charged = Math.round((eff / prices.settings.daysInCycle) * daysUsed);
+    const refund = eff - charged;
+    rows.push({ category:'Cancelación', item:`${c.name} — Cobrado proporcional (${daysUsed} días)`, monthlyFull: eff, applied: charged });
+    rows.push({ category:'Cancelación', item:`${c.name} — Devolución`, monthlyFull: eff, applied: -refund });
+    prorTotal += charged - refund;
+  });
+
+  // Actualizar totales arriba
+  totalMonthlyEl.textContent = money(subtotal);
+  totalProporEl.textContent = money(prorTotal);
+  quickTotal.textContent = money(subtotal);
+  quickPropor.textContent = money(prorTotal);
+  quickSubtotal.textContent = money(subtotal);
+
+  // Render detalle (mantengo el orden lógico: Plan -> Tecnología -> Decos -> Premiums -> Alianzas -> Proporcional/Recon/Cancel)
+  if(rows.length === 0){
+    sideDetailsEl.innerHTML = '<div class="small">Sin selecciones</div>';
+    return;
+  }
+  let html = '<table><thead><tr><th>Categoria</th><th>Item</th><th style="text-align:right">Valor</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    html += `<tr><td><span class="cat-tag">${r.category}</span></td><td>${r.item}</td><td style="text-align:right">${money(r.applied)}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  sideDetailsEl.innerHTML = html;
+}
+
+/* --------------------------
+   proportional/cancel/recon list renderers
+   -------------------------- */
+function renderProportionalList(){
+  proportionalListEl.innerHTML = '';
+  if(proportionalPackages.length === 0){ proportionalListEl.innerHTML = '<div class="small">No hay paquetes agregados.</div>'; return; }
+  proportionalPackages.forEach((pp, idx)=>{
+    const row = document.createElement('div'); row.className='list-row';
+    row.innerHTML = `<div class="meta"><strong>${pp.name}</strong> · Ciclo ${pp.cycle} · Activación: ${pp.activationDate}</div><div><button class="btn outline" data-idx="${idx}">Eliminar</button></div>`;
+    proportionalListEl.appendChild(row);
+    row.querySelector('button').addEventListener('click', ()=>{ proportionalPackages.splice(idx,1); renderProportionalList(); recalc(); saveState(); }); // Guardar estado
+  });
+}
+
+function renderCancelList(){
+  cancelPackagesListEl.innerHTML = '';
+  if(cancelPackages.length === 0){ cancelPackagesListEl.innerHTML = '<div class="small">No hay paquetes para cancelación.</div>'; return; }
+  cancelPackages.forEach((c, idx)=>{
+    const row = document.createElement('div'); row.className='list-row';
+    row.innerHTML = `<div class="meta"><strong>${c.name}</strong> · Ciclo ${c.cycle} · Activación: ${c.activationDate} · Cancelación: ${c.cancelDate}</div><div><button class="btn outline" data-idx="${idx}">Eliminar</button></div>`;
+    cancelPackagesListEl.appendChild(row);
+    row.querySelector('button').addEventListener('click', ()=>{ cancelPackages.splice(idx,1); renderCancelList(); recalc(); saveState(); }); // Guardar estado
+  });
+}
+
+function renderReconAddedList(){
+  reconPremiumsList.innerHTML = '';
+  if(reconAddedPrem.length === 0){ reconPremiumsList.innerHTML = '<div class="small">No hay premios agregados para reconexión.</div>'; return; }
+  reconAddedPrem.forEach((rp, idx)=>{
+    const row = document.createElement('div'); row.className='list-row';
+    row.innerHTML = `<div class="meta"><strong>${rp.name}</strong></div><div><button class="btn outline" data-idx="${idx}">Eliminar</button></div>`;
+    reconPremiumsList.appendChild(row);
+    row.querySelector('button').addEventListener('click', ()=>{ reconAddedPrem.splice(idx,1); renderReconAddedList(); recalc(); saveState(); }); // Guardar estado
+  });
+}
+
+/* --------------------------
+   add proportional/cancel/recon handlers
+   -------------------------- */
+addPremBtn.addEventListener('click', ()=>{
+  const pkg = premSelectEl.value; const date = premActivationDateEl.value; const cycle = premCycleEl.value;
+  if(!pkg){ alert('Selecciona un paquete para agregar.'); return; }
+  if(!date){ alert('Selecciona fecha de activación.'); return; }
+  proportionalPackages.push({ name: pkg, activationDate: date, cycle: cycle });
+  renderProportionalList(); recalc(); saveState(); // Guardar estado
+});
+
+addCancelPremBtn.addEventListener('click', ()=>{
+  const pkg = cancelPremiumEl.value; const a = cancelActivationDateEl.value; const c = cancelDateEl.value; const cycle = cancelCycleEl.value;
+  if(!pkg){ alert('Selecciona un paquete para cancelar.'); return; }
+  if(!a || !c){ alert('Selecciona fechas válidas.'); return; }
+  cancelPackages.push({ name: pkg, activationDate: a, cancelDate: c, cycle: cycle });
+  renderCancelList(); recalc(); saveState(); // Guardar estado
+});
+
+addReconPremiumBtn.addEventListener('click', ()=>{
+  const sel = reconAddPremiumList.value;
+  if(!sel){ alert('Selecciona un premio para agregar.'); return; }
+  reconAddedPrem.push({ name: sel });
+  renderReconAddedList(); recalc(); saveState(); // Guardar estado
+});
+
+/* --------------------------
+   change/input listeners syncs
+   -------------------------- */
+document.addEventListener('change', ()=>{
+  Object.keys(allianceDiscounts).forEach(name=>{
+    const id = 'all_' + safeId(name);
+    const el = document.getElementById(id);
+    if(el) appliedAlliances[name] = el.checked;
+  });
+
+  Object.keys(appliedPremiums).forEach(name=>{
+    const id = 'prem_' + safeId(name);
+    const el = document.getElementById(id);
+    if(el) appliedPremiums[name].checked = el.checked;
+    const offerSel = document.querySelector(`select[data-prem="${name}"]`);
+    if(offerSel) appliedPremiums[name].offerId = offerSel.value;
+    const halfEl = document.querySelector(`.prem50[data-ref="${id}"]`);
+    if(halfEl) appliedPremiums[name].half = halfEl.checked;
+    const decoEl = document.querySelector(`.premDeco[data-ref="${id}"]`);
+    if(decoEl) appliedPremiums[name].appliesToDecos = decoEl.checked;
+    updatePremiumOfferVisual(name); // Actualizar visualización
+  });
+
+  const decoOfferRadio = document.querySelector('input[name="decoOffer"]:checked');
+  appliedDecoOffer = decoOfferRadio ? decoOfferRadio.value : 'none';
+
+  // Actualizar estado del cobro manual y cargo por cobranza en cada cambio
+  manualCharge.amount = num(manualChargeAmountEl.value);
+  manualCharge.description = manualChargeDescriptionEl.value.trim();
+  collectionChargeActive = chkCollectionCharge.checked;
+
+  recalc();
+  saveState(); // Guardar estado
+});
+
+document.addEventListener('input', ()=>{
+  // Solo actualizar el estado de los inputs en tiempo real para el cálculo
+  manualCharge.amount = num(manualChargeAmountEl.value);
+  manualCharge.description = manualChargeDescriptionEl.value.trim();
+  recalc();
+});
+
+/* --------------------------
+   State Management (Save/Load)
+   -------------------------- */
+function saveState() {
+  const state = {
+    selectedAgreement,
+    preservedPlanKey,
+    preservedVariant,
+    selectedPlanInputId,
+    selectedDecos,
+    appliedPremiums,
+    appliedAlliances,
+    appliedDecoOffer,
+    proportionalPackages,
+    cancelPackages,
+    reconAddedPrem,
+    manualCharge, // <-- Guardar estado del cobro manual
+    collectionChargeActive, // <-- Guardar estado del cargo por cobranza
+    currentTheme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+  };
+  localStorage.setItem('calculatorState', JSON.stringify(state));
+  console.log('Estado guardado automáticamente.');
+}
+
+function loadState() {
+  const savedState = localStorage.getItem('calculatorState');
+  if (savedState) {
+    const state = JSON.parse(savedState);
+    selectedAgreement = state.selectedAgreement;
+    preservedPlanKey = state.preservedPlanKey;
+    preservedVariant = state.preservedVariant;
+    selectedPlanInputId = state.selectedPlanInputId;
+    selectedDecos = state.selectedDecos;
+    appliedPremiums = state.appliedPremiums;
+    appliedAlliances = state.appliedAlliances;
+    appliedDecoOffer = state.appliedDecoOffer;
+    proportionalPackages = state.proportionalPackages;
+    cancelPackages = state.cancelPackages;
+    reconAddedPrem = state.reconAddedPrem;
+    manualCharge = state.manualCharge || { amount: 0, description: '' }; // <-- Cargar estado del cobro manual
+    collectionChargeActive = state.collectionChargeActive || false; // <-- Cargar estado del cargo por cobranza
+    currentTheme = state.currentTheme || 'light';
+
+    // Aplicar tema
+    if (currentTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      toggleDark.textContent = '☀️';
+    } else {
+      document.documentElement.classList.remove('dark');
+      toggleDark.textContent = '🌙';
+    }
+
+    // Re-renderizar todos los componentes para reflejar el estado cargado
+    renderAgreements();
+    renderPlans();
+    renderDecos();
+    renderPremiums();
+    renderAlliances();
+    renderProportionalList();
+    renderCancelList();
+    renderReconAddedList();
+    reconAgreementEl.dispatchEvent(new Event('change')); // Para actualizar los selects de reconexión
+
+    // Asegurarse de que los campos del cobro manual y cargo por cobranza se actualicen
+    manualChargeAmountEl.value = manualCharge.amount;
+    manualChargeDescriptionEl.value = manualCharge.description;
+    chkCollectionCharge.checked = collectionChargeActive;
+
+    recalc();
+    console.log('Estado cargado automáticamente.');
+  }
+}
+
+/* --------------------------
+   reset & dark
+   -------------------------- */
+resetBtn.addEventListener('click', ()=>{
+  if(confirm('¿Limpiar todo y comenzar nueva gestión? Esto borrará el estado guardado.')) {
+    localStorage.removeItem('calculatorState'); // Borrar estado guardado
+    resetAll();
+  }
+});
+toggleDark.addEventListener('click', ()=>{
+  document.documentElement.classList.toggle('dark');
+  toggleDark.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+  saveState(); // Guardar el tema
+});
+
+// Botones de guardar/cargar manual (adicionales al auto-guardado)
+saveStateBtn.addEventListener('click', saveState);
+loadStateBtn.addEventListener('click', loadState);
+
+
+/* --------------------------
+   reset function
+   -------------------------- */
+function resetAll(){
+  selectedAgreement=null; preservedPlanKey=null; preservedVariant=null; selectedPlanInputId=null; selectedDecos=0;
+  appliedPremiums={}; appliedAlliances={}; appliedDecoOffer='none'; proportionalPackages=[]; cancelPackages=[]; reconAddedPrem=[];
+  manualCharge = { amount: 0, description: '' }; // <-- Resetear cobro manual
+  collectionChargeActive = false; // <-- Resetear cargo por cobranza
+
+  document.querySelectorAll('input[name="plan"]').forEach(i=>i.checked=false);
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=false);
+  document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+
+  // Limpiar campos específicos
+  manualChargeAmountEl.value = '';
+  manualChargeDescriptionEl.value = '';
+  chkCollectionCharge.checked = false;
+
+  renderAgreements(); renderPlans(); renderDecos(); renderPremiums(); renderAlliances(); renderProportionalList(); renderCancelList(); renderReconAddedList(); recalc();
+}
+
+/* --------------------------
+   recalc wrapper
+   -------------------------- */
+function recalc(){ buildAndRenderSummary(); }
+
+/* --------------------------
+   INIT
+   -------------------------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  initPlanDiscountOptions();
+  loadState(); // Cargar estado al inicio
+  // Si no hay estado guardado o es la primera vez, renderizar todo
+  if (!localStorage.getItem('calculatorState')) {
+    renderAgreements();
+    renderPlans();
+    renderDecos();
+    renderPremiums();
+    renderAlliances();
+    renderProportionalList();
+    renderCancelList();
+    renderReconAddedList();
+    reconAgreementEl.dispatchEvent(new Event('change'));
+    recalc();
+  }
+});
+</script>
+</body>
+</html>
